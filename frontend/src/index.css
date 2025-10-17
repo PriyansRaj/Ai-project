@@ -1,69 +1,109 @@
 @import "tailwindcss";
+/*
+  The Tailwind base, components, and utilities layers are imported here.
+  It's best practice to let Tailwind manage the majority of your styling.
+*/
+/*
+  ----------------------------------------------------
+  1. Global Variables and Typography Reset
+  ----------------------------------------------------
+*/
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Define a custom, modern font stack for better consistency and readability */
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-primary: #4f46e5; /* indigo-600 */
+  --color-secondary: #7c3aed; /* purple-600 */
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
+/* Apply the custom font globally */
 body {
+  font-family: var(--font-body);
+  /* Remove display: flex, place-items: center, min-height: 100vh */
+  /* These were for centering a small Vite app; your React App component handles the full layout now. */
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+/* Global Reset: Use Tailwind for these styles */
+h1, h2, h3, h4, button, a {
+  /* Prevent default browser styles from interfering with Tailwind utilities */
+  margin: 0;
+  padding: 0;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+/* ----------------------------------------------------
+  2. Custom Animations (as referenced in App.jsx)
+  ----------------------------------------------------
+*/
+
+/* --- Blob Animation (Used for animated background elements) --- */
+@keyframes blob {
+  0%, 100% { 
+    transform: translate(0, 0) scale(1); 
+  }
+  33% { 
+    transform: translate(40px, -60px) scale(1.1); 
+  }
+  66% { 
+    transform: translate(-30px, 30px) scale(0.9); 
+  }
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+.animate-blob {
+  animation: blob 8s infinite ease-in-out;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2.5s;
+}
+
+/* --- Subtle Shine/Hover Effect (A nice resume-worthy polish) --- */
+.shine-hover {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.shine-hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.15);
+  transform: skewX(-20deg);
+  transition: all 0.5s;
+}
+
+.shine-hover:hover::before {
+  left: 125%;
+}
+
+/* ----------------------------------------------------
+  3. Custom Utility Classes (for reusability)
+  ----------------------------------------------------
+*/
+
+/* Custom scrollbar for better aesthetics, especially in long instruction lists */
+.scrollbar-thin {
+  /* For Firefox */
+  scrollbar-width: thin; 
+  scrollbar-color: var(--color-primary) #f1f1f1; 
+}
+
+/* For Webkit browsers (Chrome, Safari) */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: var(--color-primary);
+  border-radius: 10px;
 }
