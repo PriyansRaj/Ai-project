@@ -27,88 +27,87 @@ app.add_middleware(
 # Enhanced Map Definition
 # -----------------------
 NODES = {
-    "Entrance": {"coord": (0, 0), "type": "entry", "landmarks": ["Main Door", "Security Desk"]},
-    "Lobby": {"coord": (10, 0), "type": "hall", "landmarks": ["Reception", "Information Board"]},
-    "Corridor A1": {"coord": (30, 0), "type": "corridor", "landmarks": ["Fire Extinguisher"]},
-    "Corridor A2": {"coord": (50, 0), "type": "corridor", "landmarks": ["Water Cooler"]},
-    "Elevator 1": {"coord": (50, 10), "type": "elevator", "landmarks": ["Elevator Button Panel"]},
-    "Stairs 1": {"coord": (50, -10), "type": "stairs", "landmarks": ["Handrail Start"]},
-    "Library": {"coord": (70, 0), "type": "room", "landmarks": ["Library Entrance", "Book Return"]},
-    "Cafeteria": {"coord": (30, 20), "type": "room", "landmarks": ["Food Counter", "Seating Area"]},
-    "Room 101": {"coord": (70, 10), "type": "room", "landmarks": ["Room 101 Door"]},
-    "Room 102": {"coord": (70, -10), "type": "room", "landmarks": ["Room 102 Door"]},
-    "Exit": {"coord": (-10, 0), "type": "exit", "landmarks": ["Side Exit Door"]}
+    "entrance": {"coord": (0, 0), "type": "entry", "landmarks": ["main door", "security desk"]},
+    "lobby": {"coord": (10, 0), "type": "hall", "landmarks": ["reception", "information board"]},
+    "corridor a1": {"coord": (30, 0), "type": "corridor", "landmarks": ["fire extinguisher"]},
+    "corridor a2": {"coord": (50, 0), "type": "corridor", "landmarks": ["water cooler"]},
+    "elevator 1": {"coord": (50, 10), "type": "elevator", "landmarks": ["elevator button panel"]},
+    "stairs 1": {"coord": (50, -10), "type": "stairs", "landmarks": ["handrail start"]},
+    "library": {"coord": (70, 0), "type": "room", "landmarks": ["library entrance", "book return"]},
+    "cafeteria": {"coord": (30, 20), "type": "room", "landmarks": ["food counter", "seating area"]},
+    "room 101": {"coord": (70, 10), "type": "room", "landmarks": ["room 101 door"]},
+    "room 102": {"coord": (70, -10), "type": "room", "landmarks": ["room 102 door"]},
+    "exit": {"coord": (-10, 0), "type": "exit", "landmarks": ["side exit door"]}
 }
 
 GRAPH = {
-    "Entrance": [
-        ("Lobby", {"distance": 10, "type": "corridor", "name": "Main Lobby Corridor", 
+    "entrance": [
+        ("lobby", {"distance": 10, "type": "corridor", "name": "main lobby corridor", 
                    "width": 3.0, "crowd": 0.2, "surface": "smooth", "lighting": 0.9}),
-        ("Exit", {"distance": 10, "type": "corridor", "name": "Side Exit Path", 
+        ("exit", {"distance": 10, "type": "corridor", "name": "side exit path", 
                   "width": 2.0, "crowd": 0.1, "surface": "smooth", "lighting": 0.7})
     ],
-    "Lobby": [
-        ("Entrance", {"distance": 10, "type": "corridor", "name": "Main Lobby Corridor", 
+    "lobby": [
+        ("entrance", {"distance": 10, "type": "corridor", "name": "main lobby corridor", 
                       "width": 3.0, "crowd": 0.2, "surface": "smooth", "lighting": 0.9}),
-        ("Corridor A1", {"distance": 20, "type": "corridor", "name": "Corridor A1", 
+        ("corridor a1", {"distance": 20, "type": "corridor", "name": "corridor a1", 
                          "width": 2.5, "crowd": 0.3, "surface": "smooth", "lighting": 0.8}),
-        ("Cafeteria", {"distance": 22, "type": "corridor", "name": "To Cafeteria", 
+        ("cafeteria", {"distance": 22, "type": "corridor", "name": "to cafeteria", 
                        "width": 3.0, "crowd": 0.6, "surface": "smooth", "lighting": 0.85})
     ],
-    "Corridor A1": [
-        ("Lobby", {"distance": 20, "type": "corridor", "name": "Corridor A1", 
+    "corridor a1": [
+        ("lobby", {"distance": 20, "type": "corridor", "name": "corridor a1", 
                    "width": 2.5, "crowd": 0.3, "surface": "smooth", "lighting": 0.8}),
-        ("Corridor A2", {"distance": 20, "type": "corridor", "name": "Corridor A2", 
+        ("corridor a2", {"distance": 20, "type": "corridor", "name": "corridor a2", 
                          "width": 2.0, "crowd": 0.4, "surface": "smooth", "lighting": 0.75}),
-        ("Elevator 1", {"distance": 22, "type": "corridor", "name": "To Elevator", 
+        ("elevator 1", {"distance": 22, "type": "corridor", "name": "to elevator", 
                         "width": 2.0, "crowd": 0.2, "surface": "smooth", "lighting": 0.8})
     ],
-    "Corridor A2": [
-        ("Corridor A1", {"distance": 20, "type": "corridor", "name": "Corridor A2", 
+    "corridor a2": [
+        ("corridor a1", {"distance": 20, "type": "corridor", "name": "corridor a2", 
                          "width": 2.0, "crowd": 0.4, "surface": "smooth", "lighting": 0.75}),
-        ("Library", {"distance": 20, "type": "corridor", "name": "Corridor to Library", 
+        ("library", {"distance": 20, "type": "corridor", "name": "corridor to library", 
                      "width": 2.5, "crowd": 0.1, "surface": "smooth", "lighting": 0.85}),
-        ("Stairs 1", {"distance": 5, "type": "stairs", "name": "Stairs to Lower Wing", 
+        ("stairs 1", {"distance": 5, "type": "stairs", "name": "stairs to lower wing", 
                       "width": 1.2, "crowd": 0.2, "surface": "steps", "lighting": 0.7})
     ],
-    "Elevator 1": [
-        ("Corridor A1", {"distance": 22, "type": "corridor", "name": "To Corridor A1", 
+    "elevator 1": [
+        ("corridor a1", {"distance": 22, "type": "corridor", "name": "to corridor a1", 
                          "width": 2.0, "crowd": 0.2, "surface": "smooth", "lighting": 0.8}),
-        ("Room 101", {"distance": 15, "type": "corridor", "name": "Elevator to Room 101", 
+        ("room 101", {"distance": 15, "type": "corridor", "name": "elevator to room 101", 
                       "width": 1.8, "crowd": 0.1, "surface": "smooth", "lighting": 0.8})
     ],
-    "Stairs 1": [
-        ("Corridor A2", {"distance": 5, "type": "stairs", "name": "Stairs to Corridor A2", 
+    "stairs 1": [
+        ("corridor a2", {"distance": 5, "type": "stairs", "name": "stairs to corridor a2", 
                          "width": 1.2, "crowd": 0.2, "surface": "steps", "lighting": 0.7}),
-        ("Room 102", {"distance": 15, "type": "corridor", "name": "From Stairs to Room 102", 
+        ("room 102", {"distance": 15, "type": "corridor", "name": "from stairs to room 102", 
                       "width": 1.4, "crowd": 0.4, "surface": "smooth", "lighting": 0.75})
     ],
-    "Library": [
-        ("Corridor A2", {"distance": 20, "type": "corridor", "name": "Library Corridor", 
+    "library": [
+        ("corridor a2", {"distance": 20, "type": "corridor", "name": "library corridor", 
                          "width": 2.5, "crowd": 0.1, "surface": "smooth", "lighting": 0.85}),
-        ("Room 101", {"distance": 12, "type": "corridor", "name": "Library to Room 101", 
+        ("room 101", {"distance": 12, "type": "corridor", "name": "library to room 101", 
                       "width": 2.0, "crowd": 0.05, "surface": "smooth", "lighting": 0.9})
     ],
-    "Cafeteria": [
-        ("Lobby", {"distance": 22, "type": "corridor", "name": "Cafeteria Path", 
+    "cafeteria": [
+        ("lobby", {"distance": 22, "type": "corridor", "name": "cafeteria path", 
                    "width": 3.0, "crowd": 0.7, "surface": "smooth", "lighting": 0.85})
     ],
-    "Room 101": [
-        ("Elevator 1", {"distance": 15, "type": "corridor", "name": "Room 101 Corridor", 
+    "room 101": [
+        ("elevator 1", {"distance": 15, "type": "corridor", "name": "room 101 corridor", 
                         "width": 1.8, "crowd": 0.1, "surface": "smooth", "lighting": 0.8}),
-        ("Library", {"distance": 12, "type": "corridor", "name": "Library to Room 101", 
+        ("library", {"distance": 12, "type": "corridor", "name": "library to room 101", 
                      "width": 2.0, "crowd": 0.05, "surface": "smooth", "lighting": 0.9})
     ],
-    "Room 102": [
-        ("Stairs 1", {"distance": 15, "type": "corridor", "name": "Room 102 Corridor", 
+    "room 102": [
+        ("stairs 1", {"distance": 15, "type": "corridor", "name": "room 102 corridor", 
                       "width": 1.4, "crowd": 0.4, "surface": "smooth", "lighting": 0.75})
     ],
-    "Exit": [
-        ("Entrance", {"distance": 10, "type": "corridor", "name": "Side Exit Path", 
+    "exit": [
+        ("entrance", {"distance": 10, "type": "corridor", "name": "side exit path", 
                       "width": 2.0, "crowd": 0.1, "surface": "smooth", "lighting": 0.7})
     ]
 }
-
 # -----------------------
 # Request/Response Models
 # -----------------------
